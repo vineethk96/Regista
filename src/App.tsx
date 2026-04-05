@@ -3,7 +3,7 @@ import { Shell } from "./components/Layout/Shell";
 import { IngestPage } from "./pages/IngestPage";
 import { WikiPage } from "./pages/WikiPage";
 import { GeneratePage } from "./pages/GeneratePage";
-import { SettingsPage } from "./pages/SettingsPage";
+import { SettingsPage } from "./components/Settings/SettingsPage";
 
 function App() {
   return (

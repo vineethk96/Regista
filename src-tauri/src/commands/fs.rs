@@ -1,9 +1,13 @@
 use std::fs;
 use std::path::PathBuf;
 
-fn regista_dir() -> Result<PathBuf, String> {
+pub fn regista_dir() -> Result<PathBuf, String> {
     let home = dirs::home_dir().ok_or("Could not determine home directory")?;
     Ok(home.join("Regista"))
+}
+
+pub fn regista_config_path() -> Result<PathBuf, String> {
+    Ok(regista_dir()?.join("config.json"))
 }
 
 /// Creates the full ~/Regista/ directory tree on first run.
