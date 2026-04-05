@@ -1,0 +1,47 @@
+.sidebar {
+  width: 200px;
+  min-height: 100vh;
+  background: #1a1a2e;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 0;
+  flex-shrink: 0;
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #e2e8f0;
+  padding: 0 1.25rem 1.5rem;
+  letter-spacing: 0.02em;
+}
+
+.navList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.navLink {
+  display: block;
+  padding: 0.6rem 1.25rem;
+  color: #94a3b8;
+  text-decoration: none;
+  font-size: 0.95rem;
+  border-radius: 0;
+  transition: color 0.15s, background 0.15s;
+}
+
+.navLink:hover {
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.active {
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.1);
+  font-weight: 500;
+}
