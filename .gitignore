@@ -1,3 +1,15 @@
+# Node.js
+node_modules/
+dist/
+build/
+.env
+
+# Data directory (wiki files — local dev only)
+data/
+
+# TypeScript
+*.tsbuildinfo
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]

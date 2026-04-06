@@ -1,0 +1,22 @@
+services:
+  api:
+    build: ./api
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./api/src:/app/src
+      - ./data/Regista:/data/Regista
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - WIKI_ROOT=/data/Regista
+      - NODE_ENV=development
+    user: "${UID}:${GID}"
+
+  client:
+    build: ./client
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./client/src:/app/src
+    environment:
+      - NODE_ENV=development
