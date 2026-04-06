@@ -1,0 +1,33 @@
+services:
+  regista-dev:
+    build: .
+    # RAM limit: 6 GB for development (Rust debug compilation spikes to 2–6 GB).
+    # Swap disabled so the compiler is OOM-killed inside the container instead of
+    # thrashing the host into a crash.
+    mem_limit: 6g
+    memswap_limit: 6g
+    environment:
+      - DISPLAY=${DISPLAY}
+    volumes:
+      # X11 socket — lets the Tauri window render on the host desktop
+      - /tmp/.X11-unix:/tmp/.X11-unix
+      # User wiki data lives on the host, never inside the container
+      - ${HOME}/.Regista:/root/Regista
+      # Live source edits (hot-reload)
+      - .:/app
+      # Named volumes prevent host node_modules / build cache from being
+      # shadowed by the bind mount above
+      - regista_node_modules:/app/node_modules
+      - regista_cargo_target:/app/src-tauri/target
+    # host networking is the simplest option for X11 + IPC on Linux
+    network_mode: host
+    # Tauri's WebView sandbox requires relaxed seccomp
+    security_opt:
+      - seccomp=unconfined
+    # GPU acceleration for WebKit (optional but reduces CPU load)
+    devices:
+      - /dev/dri
+
+volumes:
+  regista_node_modules:
+  regista_cargo_target:
